@@ -1,0 +1,15 @@
+node_modules/
+.cache/
+artifacts/
+*.log
+.env
+.env.*
+.openai/
+.codex/
+.vscode/
+*.pem
+*.key
+*.docx
+*.zip
+.DS_Store
+Thumbs.db

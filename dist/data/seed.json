@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "1.3.0",
+  "createdAt": "2026-11-29T14:19:09.605Z",
+  "source": "Демонстрационная выборка",
+  "filters": {
+    "organism": "Arabidopsis thaliana",
+    "analysis": "bulk",
+    "from": 2023,
+    "to": 2024,
+    "limit": 10,
+    "keywords": ""
+  },
+  "query": "",
+  "hitCount": 3,
+  "attemptedCount": 3,
+  "articles": [
+    {
+      "pmcid": "PMC10935055",
+      "pmid": "38475429",
+      "doi": "10.3390/plants13050582",
+      "title": "Benchmarking RNA-Seq Aligners at Base-Level and Junction Base-Level Resolution Using the Arabidopsis thaliana Genome.",
+      "abstract": "",
+      "year": 2024,
+      "xmlSource": "Europe PMC",
+      "firstPublicationDate": "2024-02-21",
+      "journal": "Plants (Basel, Switzerland)",
+      "authors": "Coxe T, Burks DJ, Singh U, Mittler R, Azad RK.",
+      "methodsFound": true,
+      "paragraphCount": 1,
+      "toolMatches": [],
+      "license": "https://creativecommons.org/licenses/by/4.0/Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (https://creativecommons.org/licenses/by/4.0/).",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "methodsOrganisms": [],
+      "methodsMentions": [],
+      "contextSkippedTools": []
+    },
+    {
+      "pmcid": "PMC11636547",
+      "pmid": "39669404",
+      "doi": "10.1002/pld3.70000",
+      "title": "Expression of a mammalian RNA demethylase increases flower number and floral stem branching in Arabidopsis thaliana.",
+      "abstract": "",
+      "year": 2024,
+      "xmlSource": "Europe PMC",
+      "firstPublicationDate": "2024-08-21",
+      "journal": "Plant direct",
+      "authors": "Markel K, Waldburger L, Shih PM.",
+      "methodsFound": true,
+      "paragraphCount": 10,
+      "toolMatches": [
+        {
+          "name": "BBDuk",
+          "stage": "trim",
+          "versions": [],
+          "version": "",
+          "status": "candidate",
+          "evidence": [
+            {
+              "section": "Read preprocessing",
+              "text": "…nd trimmed using the JGI QC pipeline resulting in the filtered fastq file (*.filter‐RNA.gz files). Using BBDuk, raw reads were evaluated for artifact sequence by kmer matching (kmer = 25), allowing one mismatch, and detected artifact was trimmed from the 3′ end of the reads. RNA spike‐in reads, PhiX reads and reads containing an…",
+              "version": "",
+              "analysis": "",
+              "paragraph": "Raw fastq file reads were filtered and trimmed using the JGI QC pipeline resulting in the filtered fastq file (*.filter‐RNA.gz files). Using BBDuk, raw reads were evaluated for artifact sequence by kmer matching (kmer = 25), allowing one mismatch, and detected artifact was trimmed from the 3′ end of the reads. RNA spike‐in reads, PhiX reads and reads containing any Ns were removed. Quality trimming was performed using the phred trimming method set at Q6. Finally, following trimming, reads under the length threshold were removed (minimum length 25 bases or 1/3 of the original read length—whichever is longer)."
+            }
+          ]
+        },
+        {
+          "name": "HISAT2",
+          "stage": "align",
+          "versions": [
+            "2.2.1"
+          ],
+          "version": "2.2.1",
+          "status": "candidate",
+          "evidence": [
+            {
+              "section": "Read alignment and counting",
+              "text": "Filtered reads from each library were aligned to the reference genome using HISAT2 version 2.2.1 (with −k 1 flag) (BAMs/ directory). Strand‐specific coverage bigWig files (fwd and rev) were generated using deepTools v3.1(bigWigs/directory). featureCounts was used to generate the raw gene counts (count…",
+              "version": "2.2.1",
+              "analysis": "",
+              "paragraph": "Filtered reads from each library were aligned to the reference genome using HISAT2 version 2.2.1 (with −k 1 flag) (BAMs/ directory). Strand‐specific coverage bigWig files (fwd and rev) were generated using deepTools v3.1(bigWigs/directory). featureCounts was used to generate the raw gene counts (counts.txt) file using gff3 annotations. Only primary hits assigned to the reverse strand were included in the raw gene counts (−s 2 −p—primary options). Raw gene counts were used to evaluate the level of correlation between biological replicates using Pearson's correlation and determine which replicates would be used in the DGE analysis (replicate_analysis.txt, replicate_analysis_heatmap.pdf). In the heatmap view, the libraries were ordered as groups of replicates. The cells containing the correlations between replicates have a purple (or white) border around them. FPKM and TPM normalized gene counts are also provided (fpkm_counts.txt and tpm_counts.txt)."
+            }
+          ]
+        },
+        {
+          "name": "featureCounts",
+          "stage": "quant",
+          "versions": [],
+          "version": "",
+          "status": "candidate",
+          "evidence": [
+            {
+              "section": "Read alignment and counting",
+              "text": "…and‐specific coverage bigWig files (fwd and rev) were generated using deepTools v3.1(bigWigs/directory). featureCounts was used to generate the raw gene counts (counts.txt) file using gff3 annotations. Only primary hits assigned to the reverse strand were included in the raw gene counts (−s 2 −p—primary options). Raw gene counts were us…",
+              "version": "",
+              "analysis": "",
+              "paragraph": "Filtered reads from each library were aligned to the reference genome using HISAT2 version 2.2.1 (with −k 1 flag) (BAMs/ directory). Strand‐specific coverage bigWig files (fwd and rev) were generated using deepTools v3.1(bigWigs/directory). featureCounts was used to generate the raw gene counts (counts.txt) file using gff3 annotations. Only primary hits assigned to the reverse strand were included in the raw gene counts (−s 2 −p—primary options). Raw gene counts were used to evaluate the level of correlation between biological replicates using Pearson's correlation and determine which replicates would be used in the DGE analysis (replicate_analysis.txt, replicate_analysis_heatmap.pdf). In the heatmap view, the libraries were ordered as groups of replicates. The cells containing the correlations between replicates have a purple (or white) border around them. FPKM and TPM normalized gene counts are also provided (fpkm_counts.txt and tpm_counts.txt)."
+            }
+          ]
+        },
+        {
+          "name": "DESeq2",
+          "stage": "diff",
+          "versions": [
+            "1.30.0"
+          ],
+          "version": "1.30.0",
+          "status": "candidate",
+          "evidence": [
+            {
+              "section": "Differential gene expression",
+              "text": "DESeq2 (version 1.30.0) was used to determine which genes were differentially expressed between pairs of conditions. The parameters used to call a gene differentially expressed between conditions were adjusted p value < .01. T…",
+              "version": "1.30.0",
+              "analysis": "",
+              "paragraph": "DESeq2 (version 1.30.0) was used to determine which genes were differentially expressed between pairs of conditions. The parameters used to call a gene differentially expressed between conditions were adjusted p value < .01. The file DGE_summary.txt includes the log2 fold change, adjusted Pval, and whether the gene is significantly differentially expressed (TRUE/FALSE/NA) for each pair of conditions specified. We also include shrunken log2 fold changes from DESeq2's “normal” method for visualization and ranking. Refer to the sample summary table above to match SampleName with the ConditionNumber assigned for analysis. Individual results for each pairwise comparison are in the directory pairwise DGE results. Note: Raw gene counts (counts.txt), not normalized counts, are used for DGE analysis. DESeq2 conducts its own internal normalization using a sophisticated sampling model."
+            },
+            {
+              "section": "Differential gene expression",
+              "text": "…d (TRUE/FALSE/NA) for each pair of conditions specified. We also include shrunken log2 fold changes from DESeq2's “normal” method for visualization and ranking. Refer to the sample summary table above to match SampleName with the ConditionNumber assigned for analysis. Individual results for each pairwise comparison are in the dir…",
+              "version": "",
+              "analysis": "",
+              "paragraph": "DESeq2 (version 1.30.0) was used to determine which genes were differentially expressed between pairs of conditions. The parameters used to call a gene differentially expressed between conditions were adjusted p value < .01. The file DGE_summary.txt includes the log2 fold change, adjusted Pval, and whether the gene is significantly differentially expressed (TRUE/FALSE/NA) for each pair of conditions specified. We also include shrunken log2 fold changes from DESeq2's “normal” method for visualization and ranking. Refer to the sample summary table above to match SampleName with the ConditionNumber assigned for analysis. Individual results for each pairwise comparison are in the directory pairwise DGE results. Note: Raw gene counts (counts.txt), not normalized counts, are used for DGE analysis. DESeq2 conducts its own internal normalization using a sophisticated sampling model."
+            },
+            {
+              "section": "Differential gene expression",
+              "text": "…rwise DGE results. Note: Raw gene counts (counts.txt), not normalized counts, are used for DGE analysis. DESeq2 conducts its own internal normalization using a sophisticated sampling model.",
+              "version": "",
+              "analysis": "",
+              "paragraph": "DESeq2 (version 1.30.0) was used to determine which genes were differentially expressed between pairs of conditions. The parameters used to call a gene differentially expressed between conditions were adjusted p value < .01. The file DGE_summary.txt includes the log2 fold change, adjusted Pval, and whether the gene is significantly differentially expressed (TRUE/FALSE/NA) for each pair of conditions specified. We also include shrunken log2 fold changes from DESeq2's “normal” method for visualization and ranking. Refer to the sample summary table above to match SampleName with the ConditionNumber assigned for analysis. Individual results for each pairwise comparison are in the directory pairwise DGE results. Note: Raw gene counts (counts.txt), not normalized counts, are used for DGE analysis. DESeq2 conducts its own internal normalization using a sophisticated sampling model."
+            }
+          ]
+        },
+        {
+          "name": "deepTools",
+          "stage": "report",
+          "versions": [
+            "3.1"
+          ],
+          "version": "3.1",
+          "status": "candidate",
+          "evidence": [
+            {
+              "section": "Read alignment and counting",
+              "text": "…h −k 1 flag) (BAMs/ directory). Strand‐specific coverage bigWig files (fwd and rev) were generated using deepTools v3.1(bigWigs/directory). featureCounts was used to generate the raw gene counts (counts.txt) file using gff3 annotations. Only primary hits assigned to the reverse strand were included in the raw gene counts (−s 2 −p—pr…",
+              "version": "3.1",
+              "analysis": "",
+              "paragraph": "Filtered reads from each library were aligned to the reference genome using HISAT2 version 2.2.1 (with −k 1 flag) (BAMs/ directory). Strand‐specific coverage bigWig files (fwd and rev) were generated using deepTools v3.1(bigWigs/directory). featureCounts was used to generate the raw gene counts (counts.txt) file using gff3 annotations. Only primary hits assigned to the reverse strand were included in the raw gene counts (−s 2 −p—primary options). Raw gene counts were used to evaluate the level of correlation between biological replicates using Pearson's correlation and determine which replicates would be used in the DGE analysis (replicate_analysis.txt, replicate_analysis_heatmap.pdf). In the heatmap view, the libraries were ordered as groups of replicates. The cells containing the correlations between replicates have a purple (or white) border around them. FPKM and TPM normalized gene counts are also provided (fpkm_counts.txt and tpm_counts.txt)."
+            }
+          ]
+        }
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/This is an open access article under the terms of the http://creativecommons.org/licenses/by/4.0/ License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "methodsOrganisms": [
+        "Arabidopsis thaliana"
+      ],
+      "methodsMentions": [
+        "Arabidopsis thaliana"
+      ],
+      "contextSkippedTools": []
+    },
+    {
+      "pmcid": "PMC10743233",
+      "pmid": "38137044",
+      "doi": "10.3390/genes14122223",
+      "title": "Network Analysis of Publicly Available RNA-seq Provides Insights into the Molecular Mechanisms of Plant Defense against Multiple Fungal Pathogens in Arabidopsis thaliana.",
+      "abstract": "",
+      "year": 2023,
+      "xmlSource": "Europe PMC",
+      "firstPublicationDate": "2023-12-16",
+      "journal": "Genes",
+      "authors": "Soto-Cardinault C, Childs KL, Góngora-Castillo E.",
+      "methodsFound": true,
+      "paragraphCount": 11,
+      "toolMatches": [
+        {
+          "name": "FastQC",
+          "stage": "qc",
+          "versions": [
+            "0.11.5"
+          ],
+          "version": "0.11.5",
+          "status": "candidate",
+          "evidence": [
+            {
+              "section": "2.2. Sequence Quality Filtering and Expression Estimation",
+              "text": "Reads from each dataset were processed for quality and filtered using FastQC v0.11.5 [ ] and Trimmomatic v.0.38 [ ] tools, using a Phred Score ≥20 and a minimum sequence length ≥40 bp. Filtered sequences were aligned to the A. thaliana genome TAIR10 [ ] and the latest Araport 11 annotation (GenB…",
+              "version": "0.11.5",
+              "analysis": "",
+              "paragraph": "Reads from each dataset were processed for quality and filtered using FastQC v0.11.5 [ ] and Trimmomatic v.0.38 [ ] tools, using a Phred Score ≥20 and a minimum sequence length ≥40 bp. Filtered sequences were aligned to the A. thaliana genome TAIR10 [ ] and the latest Araport 11 annotation (GenBank accessions CP002684–CP002688), using STAR alignment tool v2.7.5 [ ], with parameters sjdbOverhang = 92 and genomeSAindexNbases = 7 to adjust the tool to the genome size and alignIntronMin = 8 and alignIntronMax = 1999 to adjust the minimum and maximum intron lengths [ ]. The alignment quality reported in SAM/BAM files [ ] were evaluated with the HTSeq-qa tool v0.11.1 and the expression abundance was estimated using the HTSeq-count tool v0.11.1 [ ]."
+            }
+          ]
+        },
+        {
+          "name": "Trimmomatic",
+          "stage": "trim",
+          "versions": [
+            "0.38"
+          ],
+          "version": "0.38",
+          "status": "candidate",
+          "evidence": [
+            {
+              "section": "2.2. Sequence Quality Filtering and Expression Estimation",
+              "text": "Reads from each dataset were processed for quality and filtered using FastQC v0.11.5 [ ] and Trimmomatic v.0.38 [ ] tools, using a Phred Score ≥20 and a minimum sequence length ≥40 bp. Filtered sequences were aligned to the A. thaliana genome TAIR10 [ ] and the latest Araport 11 annotation (GenBank accessions CP002684–CP00…",
+              "version": "0.38",
+              "analysis": "",
+              "paragraph": "Reads from each dataset were processed for quality and filtered using FastQC v0.11.5 [ ] and Trimmomatic v.0.38 [ ] tools, using a Phred Score ≥20 and a minimum sequence length ≥40 bp. Filtered sequences were aligned to the A. thaliana genome TAIR10 [ ] and the latest Araport 11 annotation (GenBank accessions CP002684–CP002688), using STAR alignment tool v2.7.5 [ ], with parameters sjdbOverhang = 92 and genomeSAindexNbases = 7 to adjust the tool to the genome size and alignIntronMin = 8 and alignIntronMax = 1999 to adjust the minimum and maximum intron lengths [ ]. The alignment quality reported in SAM/BAM files [ ] were evaluated with the HTSeq-qa tool v0.11.1 and the expression abundance was estimated using the HTSeq-count tool v0.11.1 [ ]."
+            }
+          ]
+        },
+        {
+          "name": "STAR",
+          "stage": "align",
+          "versions": [],
+          "version": "",
+          "status": "candidate",
+          "evidence": [
+            {
+              "section": "2.2. Sequence Quality Filtering and Expression Estimation",
+              "text": "…ana genome TAIR10 [ ] and the latest Araport 11 annotation (GenBank accessions CP002684–CP002688), using STAR alignment tool v2.7.5 [ ], with parameters sjdbOverhang = 92 and genomeSAindexNbases = 7 to adjust the tool to the genome size and alignIntronMin = 8 and alignIntronMax = 1999 to adjust the minimum and maximum intron le…",
+              "version": "",
+              "analysis": "",
+              "paragraph": "Reads from each dataset were processed for quality and filtered using FastQC v0.11.5 [ ] and Trimmomatic v.0.38 [ ] tools, using a Phred Score ≥20 and a minimum sequence length ≥40 bp. Filtered sequences were aligned to the A. thaliana genome TAIR10 [ ] and the latest Araport 11 annotation (GenBank accessions CP002684–CP002688), using STAR alignment tool v2.7.5 [ ], with parameters sjdbOverhang = 92 and genomeSAindexNbases = 7 to adjust the tool to the genome size and alignIntronMin = 8 and alignIntronMax = 1999 to adjust the minimum and maximum intron lengths [ ]. The alignment quality reported in SAM/BAM files [ ] were evaluated with the HTSeq-qa tool v0.11.1 and the expression abundance was estimated using the HTSeq-count tool v0.11.1 [ ]."
+            }
+          ]
+        },
+        {
+          "name": "HTSeq",
+          "stage": "quant",
+          "versions": [
+            "0.11.1"
+          ],
+          "version": "0.11.1",
+          "status": "candidate",
+          "evidence": [
+            {
+              "section": "2.2. Sequence Quality Filtering and Expression Estimation",
+              "text": "… maximum intron lengths [ ]. The alignment quality reported in SAM/BAM files [ ] were evaluated with the HTSeq-qa tool v0.11.1 and the expression abundance was estimated using the HTSeq-count tool v0.11.1 [ ].",
+              "version": "",
+              "analysis": "",
+              "paragraph": "Reads from each dataset were processed for quality and filtered using FastQC v0.11.5 [ ] and Trimmomatic v.0.38 [ ] tools, using a Phred Score ≥20 and a minimum sequence length ≥40 bp. Filtered sequences were aligned to the A. thaliana genome TAIR10 [ ] and the latest Araport 11 annotation (GenBank accessions CP002684–CP002688), using STAR alignment tool v2.7.5 [ ], with parameters sjdbOverhang = 92 and genomeSAindexNbases = 7 to adjust the tool to the genome size and alignIntronMin = 8 and alignIntronMax = 1999 to adjust the minimum and maximum intron lengths [ ]. The alignment quality reported in SAM/BAM files [ ] were evaluated with the HTSeq-qa tool v0.11.1 and the expression abundance was estimated using the HTSeq-count tool v0.11.1 [ ]."
+            },
+            {
+              "section": "2.2. Sequence Quality Filtering and Expression Estimation",
+              "text": "…s [ ] were evaluated with the HTSeq-qa tool v0.11.1 and the expression abundance was estimated using the HTSeq-count tool v0.11.1 [ ].",
+              "version": "0.11.1",
+              "analysis": "",
+              "paragraph": "Reads from each dataset were processed for quality and filtered using FastQC v0.11.5 [ ] and Trimmomatic v.0.38 [ ] tools, using a Phred Score ≥20 and a minimum sequence length ≥40 bp. Filtered sequences were aligned to the A. thaliana genome TAIR10 [ ] and the latest Araport 11 annotation (GenBank accessions CP002684–CP002688), using STAR alignment tool v2.7.5 [ ], with parameters sjdbOverhang = 92 and genomeSAindexNbases = 7 to adjust the tool to the genome size and alignIntronMin = 8 and alignIntronMax = 1999 to adjust the minimum and maximum intron lengths [ ]. The alignment quality reported in SAM/BAM files [ ] were evaluated with the HTSeq-qa tool v0.11.1 and the expression abundance was estimated using the HTSeq-count tool v0.11.1 [ ]."
+            }
+          ]
+        },
+        {
+          "name": "DAVID",
+          "stage": "enrich",
+          "versions": [],
+          "version": "",
+          "status": "candidate",
+          "evidence": [
+            {
+              "section": "2.5. Functional Annotation of the Gene Co-Expression Networks and Core Genes",
+              "text": "The core genes were analyzed using The Database for Annotation, Visualization and Integrated Discovery (DAVID, https://david.ncifcrf.gov/home.jsp, accessed on 15 July 2023). Nine of the fourteen DAVID annotation categories were used in this study. To identify closely related genes within the module, the DAVID Gene Functional An…",
+              "version": "",
+              "analysis": "",
+              "paragraph": "The core genes were analyzed using The Database for Annotation, Visualization and Integrated Discovery (DAVID, https://david.ncifcrf.gov/home.jsp, accessed on 15 July 2023). Nine of the fourteen DAVID annotation categories were used in this study. To identify closely related genes within the module, the DAVID Gene Functional Annotation tool applies a kappa score distribution and an agglomeration method based on heuristic fuzzy multiple-linkage partitioning. These methods are implemented through the tool’s web-based interface, and allow the user to select different levels of stridency, ranging from low to very high [ ] (in this study, medium and high levels were selected). The selected gene groups were those repeated across the selection criteria. To identify the functional gene groups most relevant to the study (e.g., those of plants infected with pathogenic fungi), the DAVID tool uses the EASE score, which is a modified Fisher’s exact test, to assign an enrichment score to each annotated gene group. The cutoff was >0.80 [ , ]."
+            },
+            {
+              "section": "2.5. Functional Annotation of the Gene Co-Expression Networks and Core Genes",
+              "text": "… annotation categories were used in this study. To identify closely related genes within the module, the DAVID Gene Functional Annotation tool applies a kappa score distribution and an agglomeration method based on heuristic fuzzy multiple-linkage partitioning. These methods are implemented through the tool’s web-based interface…",
+              "version": "",
+              "analysis": "",
+              "paragraph": "The core genes were analyzed using The Database for Annotation, Visualization and Integrated Discovery (DAVID, https://david.ncifcrf.gov/home.jsp, accessed on 15 July 2023). Nine of the fourteen DAVID annotation categories were used in this study. To identify closely related genes within the module, the DAVID Gene Functional Annotation tool applies a kappa score distribution and an agglomeration method based on heuristic fuzzy multiple-linkage partitioning. These methods are implemented through the tool’s web-based interface, and allow the user to select different levels of stridency, ranging from low to very high [ ] (in this study, medium and high levels were selected). The selected gene groups were those repeated across the selection criteria. To identify the functional gene groups most relevant to the study (e.g., those of plants infected with pathogenic fungi), the DAVID tool uses the EASE score, which is a modified Fisher’s exact test, to assign an enrichment score to each annotated gene group. The cutoff was >0.80 [ , ]."
+            },
+            {
+              "section": "2.5. Functional Annotation of the Gene Co-Expression Networks and Core Genes",
+              "text": "…ional gene groups most relevant to the study (e.g., those of plants infected with pathogenic fungi), the DAVID tool uses the EASE score, which is a modified Fisher’s exact test, to assign an enrichment score to each annotated gene group. The cutoff was >0.80 [ , ].",
+              "version": "",
+              "analysis": "",
+              "paragraph": "The core genes were analyzed using The Database for Annotation, Visualization and Integrated Discovery (DAVID, https://david.ncifcrf.gov/home.jsp, accessed on 15 July 2023). Nine of the fourteen DAVID annotation categories were used in this study. To identify closely related genes within the module, the DAVID Gene Functional Annotation tool applies a kappa score distribution and an agglomeration method based on heuristic fuzzy multiple-linkage partitioning. These methods are implemented through the tool’s web-based interface, and allow the user to select different levels of stridency, ranging from low to very high [ ] (in this study, medium and high levels were selected). The selected gene groups were those repeated across the selection criteria. To identify the functional gene groups most relevant to the study (e.g., those of plants infected with pathogenic fungi), the DAVID tool uses the EASE score, which is a modified Fisher’s exact test, to assign an enrichment score to each annotated gene group. The cutoff was >0.80 [ , ]."
+            }
+          ]
+        },
+        {
+          "name": "R",
+          "stage": "report",
+          "versions": [
+            "4.1.0"
+          ],
+          "version": "4.1.0",
+          "status": "candidate",
+          "evidence": [
+            {
+              "section": "2.4. Weighted Gene Co-Expression Networks and Identification of Core Genes",
+              "text": "Weighted gene co-expression network analysis (WGCNA v1.69-81) was performed using R package [ ]. The pickSoftThreshold function according to the Scale Free Topology model fit was used to define the appropriate soft-thresholding power. The adjacency matrix was generated using a signed topological overla…",
+              "version": "",
+              "analysis": "",
+              "paragraph": "Weighted gene co-expression network analysis (WGCNA v1.69-81) was performed using R package [ ]. The pickSoftThreshold function according to the Scale Free Topology model fit was used to define the appropriate soft-thresholding power. The adjacency matrix was generated using a signed topological overlap matrix (TOM), along with dissimilarity values (1-TOM). Gene clusters were detected using a dynamic cutting algorithm with a minimum module size of 20 and a default cutoff height (0.99). Merged networks were derived at 0.1 distances. Pearson’s correlation analysis (r2 > 0.75) was used to identify modules linked to phenotype. The moduleEigenes, cor, corPvalueStudent functions were used to define module membership (MM) and gene significance (GS) with a cutoff of r2 > 0.75, r2 < 0.75 and p-value < 0.05."
+            },
+            {
+              "section": "2.6. Implementation",
+              "text": "…ata processing was implemented using Jupyter Notebooks [ ] for Python v3.8.10 and WGCNA v1.69-81 [ ] for R v4.1.0. The R scripts and code are freely available via GitHub at https://github.com/cyntsc/RNA-Seq-raw-integration (accessed on 28 September 2023) (DOI 10.5281/zenodo.7076416) (Table S2).",
+              "version": "4.1.0",
+              "analysis": "",
+              "paragraph": "Data processing was implemented using Jupyter Notebooks [ ] for Python v3.8.10 and WGCNA v1.69-81 [ ] for R v4.1.0. The R scripts and code are freely available via GitHub at https://github.com/cyntsc/RNA-Seq-raw-integration (accessed on 28 September 2023) (DOI 10.5281/zenodo.7076416) (Table S2)."
+            }
+          ]
+        },
+        {
+          "name": "WGCNA",
+          "stage": "enrich",
+          "versions": [
+            "1.69-81"
+          ],
+          "version": "1.69-81",
+          "status": "candidate",
+          "evidence": [
+            {
+              "section": "2.4. Weighted Gene Co-Expression Networks and Identification of Core Genes",
+              "text": "Weighted gene co-expression network analysis (WGCNA v1.69-81) was performed using R package [ ]. The pickSoftThreshold function according to the Scale Free Topology model fit was used to define the appropriate soft-thresholding power. The adjacency matrix was generated u…",
+              "version": "1.69-81",
+              "analysis": "",
+              "paragraph": "Weighted gene co-expression network analysis (WGCNA v1.69-81) was performed using R package [ ]. The pickSoftThreshold function according to the Scale Free Topology model fit was used to define the appropriate soft-thresholding power. The adjacency matrix was generated using a signed topological overlap matrix (TOM), along with dissimilarity values (1-TOM). Gene clusters were detected using a dynamic cutting algorithm with a minimum module size of 20 and a default cutoff height (0.99). Merged networks were derived at 0.1 distances. Pearson’s correlation analysis (r2 > 0.75) was used to identify modules linked to phenotype. The moduleEigenes, cor, corPvalueStudent functions were used to define module membership (MM) and gene significance (GS) with a cutoff of r2 > 0.75, r2 < 0.75 and p-value < 0.05."
+            },
+            {
+              "section": "2.6. Implementation",
+              "text": "Data processing was implemented using Jupyter Notebooks [ ] for Python v3.8.10 and WGCNA v1.69-81 [ ] for R v4.1.0. The R scripts and code are freely available via GitHub at https://github.com/cyntsc/RNA-Seq-raw-integration (accessed on 28 September 2023) (DOI 10.5281/zenodo.7076416) (Table S2).",
+              "version": "1.69-81",
+              "analysis": ""
+            }
+          ]
+        }
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (https://creativecommons.org/licenses/by/4.0/).",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "methodsOrganisms": [],
+      "methodsMentions": [
+        "Arabidopsis thaliana"
+      ],
+      "contextSkippedTools": []
+    }
+  ]
+}

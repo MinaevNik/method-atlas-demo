@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Изучайте биоинформатические инструменты в открытых публикациях о геномике и транскриптомике растений. Проверяемые цитаты, этапы анализа и статистика.">
+  <title>Method Atlas · Биоинформатика в публикациях</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="site-header"><div class="site-header-inner">
+    <a class="brand" href="#overview" aria-label="Method Atlas, обзор">
+      <span>Method Atlas</span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <a href="#overview" data-page="overview" class="nav-item active">Обзор выборки</a>
+      <a href="#articles" data-page="articles" class="nav-item">Публикации <span class="nav-count" id="nav-count">—</span></a>
+      <a href="#tools" data-page="tools" class="nav-item">Инструменты</a>
+      <a href="#methodology" data-page="methodology" class="nav-item">Методология</a>
+    </nav>
+  </div></header>
+  <div class="shell">
+    <main id="main" tabindex="-1">
+      <header class="page-heading">
+        <div><h1 id="page-title" tabindex="-1">Обзор выборки</h1><p id="page-subtitle">Методы и инструменты в публикациях по биоинформатике растений.</p></div>
+        <div class="heading-actions">
+          <button class="button secondary" id="export-btn" aria-label="Файлы выборки" aria-expanded="false" aria-controls="export-menu"><span data-icon="download"></span><span>Файлы<span class="file-label-detail"> выборки</span></span><span class="chevron" aria-hidden="true"></span></button>
+          <div class="export-menu" id="export-menu" hidden>
+            <button data-export="csv">Экспорт совпадений в CSV</button>
+            <button data-export="json">Экспорт выборки в JSON</button>
+            <button id="import-btn">Открыть сохранённый JSON</button>
+          </div>
+        </div>
+      </header>
+      <details class="search-panel" id="search-panel" open>
+        <summary class="panel-top"><span id="search-heading">Параметры поиска</span><span class="source-note">Поиск в Europe PMC</span><span class="chevron" aria-hidden="true"></span></summary>
+        <form id="search-form">
+          <div class="filter-grid">
+            <label class="field">Организм<select id="organism"><option value="Arabidopsis thaliana">Arabidopsis thaliana</option><option value="Hordeum vulgare">Hordeum vulgare · ячмень</option><option value="Triticum aestivum">Triticum aestivum · пшеница</option><option value="Zea mays">Zea mays · кукуруза</option><option value="Oryza sativa">Oryza sativa · рис</option><option value="custom">Другой организм…</option></select></label>
+            <label class="field">Тип исследования<select id="analysis"><option value="bulk">bulk RNA-seq</option><option value="single">scRNA-seq</option><option value="dna">DNA · геномика</option></select></label>
+            <fieldset class="field year-field"><legend>Годы публикации</legend><div class="year-fields"><input id="from" type="number" min="1990" max="2100" value="2020" aria-label="Начальный год" required><span aria-hidden="true">–</span><input id="to" type="number" min="1990" max="2100" value="2025" aria-label="Конечный год" required></div></fieldset>
+            <label class="field">Размер выборки<select id="limit"><option value="10">До 10 статей</option><option value="25" selected>До 25 статей</option><option value="50">До 50 статей</option><option value="100">До 100 статей</option></select></label>
+          </div>
+          <div class="search-footer">
+            <div class="extra-fields"><label class="field" id="custom-organism-field" hidden>Латинское название<input id="custom-organism" placeholder="Например, Solanum lycopersicum" maxlength="120"></label><label class="field">Дополнительная тема <input id="keywords" placeholder="Например, drought" maxlength="150" aria-describedby="keyword-note"></label><p class="field-note" id="keyword-note">Необязательно. По названию и аннотации.</p></div>
+            <button type="submit" class="button primary search-button" id="search-btn"><span data-icon="search"></span>Найти и изучить</button>
+          </div>
+        </form>
+      </details>
+      <p class="search-draft" id="search-draft" role="status"></p>
+      <div id="progress-panel" class="progress-panel" hidden><div class="progress-copy"><strong id="progress-text" role="status">Ищем публикации…</strong><button type="button" class="text-button" id="cancel-btn">Остановить</button></div><progress id="search-progress" aria-label="Обработанные публикации"></progress></div>
+      <div id="notice" class="notice" hidden role="status"></div>
+      <div id="storage-warning" class="notice" hidden role="alert"></div>
+      <div class="collection-line"><div><span class="context-label" id="collection-label">Текущая выборка</span><strong id="collection-name">Загружаем выборку…</strong><span id="collection-detail"></span><a id="snapshot-note" href="#methodology/dataset" hidden>Выборка по прежним правилам</a></div><button id="reset-btn" class="text-button">Открыть пример</button></div>
+      <div id="scope-notice" class="notice scope-notice" hidden role="status"></div>
+      <div id="page-content"><div class="loading-state" role="status"><span class="spinner" aria-hidden="true"></span>Загружаем открытые публикации…</div></div>
+      <footer><span>Method Atlas · <a href="https://europepmc.org/" target="_blank" rel="noopener noreferrer">Europe PMC</a></span><span>Частота упоминаний не оценивает качество метода</span></footer>
+    </main>
+  </div>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><div>Источники и проверка<span class="dialog-feedback" id="dialog-feedback" role="status"></span></div><button class="icon-button" id="close-dialog" aria-label="Закрыть" autofocus><span data-icon="close"></span></button></div><div id="dialog-content"></div></dialog>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
+
