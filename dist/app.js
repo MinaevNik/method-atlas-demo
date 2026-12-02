@@ -105,7 +105,7 @@ function collectionHeader(summary) {
  const scopeNotice = $('#scope-notice');
  const pending=summary.outcomes.pending;
  scopeNotice.hidden=!pending;
- scopeNotice.innerHTML=pending?'<span>На проверке объекта <strong>'+pending+'</strong></span><button class="text-button" data-show-pending>Показать статьи на проверке</button>':'';
+ scopeNotice.innerHTML=pending?'<span>Статей на проверке — <strong>'+pending+'</strong></span><button class="text-button" data-show-pending>Показать статьи на проверке</button>':'';
  $('#export-btn').disabled = false;
 }
 function metrics(summary) {
@@ -113,10 +113,10 @@ function metrics(summary) {
  const entries = [
   ...(isDemo()
     ? [['Статьи в примере', summary.total, 'сохранённая подборка'], ['Найдено инструментов', summary.tools.length, 'в статьях, включённых в расчёт']]
-    : [['Найдено в Europe PMC', hitCount.toLocaleString('ru-RU'), 'все результаты запроса'], ['Отобрано', summary.total, 'уникальные записи с PMCID']]),
+    : [['Найдено в Europe PMC', hitCount.toLocaleString('ru-RU'), 'все результаты запроса'], ['Отобрано', summary.total, 'публикации после удаления дублей']]),
   ['Загружены полные тексты', summary.loaded, 'получены из открытых источников'],
-  ['Проанализированы', summary.allMethods, 'с распознанными методами'],
-  ['В расчёте частот', summary.eligible, 'по объекту и доступности методов']
+  ['Найдены разделы методов', summary.allMethods, 'в полном тексте статей'],
+  ['В расчёте частот', summary.eligible, 'прошли отбор, разделы методов найдены']
  ];
  const {outcomes}=summary;
  const breakdown=[['в расчёте',outcomes.eligible],['на проверке',outcomes.pending],['исключено вручную',outcomes.manualExcluded],
@@ -136,7 +136,7 @@ function frequencyChart(summary) {
  return `<section class="frequency-section" aria-labelledby="frequency-title">
   <div class="section-heading">
    <h2 id="frequency-title">Частота обнаружения инструментов</h2>
-   <p>${matching.length} инструментов · знаменатель ${summary.eligible} статей${matching.length > tools.length ? ` · первые ${tools.length} по частоте` : ''}</p>
+   <p>Статей в расчёте — ${summary.eligible} из ${summary.total} · инструментов — ${matching.length}${matching.length > tools.length ? ` · первые ${tools.length} по частоте` : ''}</p>
   </div>
   ${tools.length ? `<div class="chart">
    <div class="bar-scale" aria-hidden="true"><span></span><div><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div><span></span></div>
@@ -146,7 +146,7 @@ function frequencyChart(summary) {
     <span class="bar-percent">${formatPercent(tool.percent)} <span class="bar-count">${tool.count} / ${summary.eligible}</span></span>
    </button>`).join('')}
   </div>` : '<p class="empty-state">Для этого набора данных нет инструментов в расчёте частот.</p>'}
-  <p class="chart-foot">${summary.candidateMatches ? 'Предварительная статистика. ' : ''}Подтверждено вручную ${summary.confirmedMatches} · кандидатов ${summary.candidateMatches}. Сумма долей может превышать 100%.</p>
+  <p class="chart-foot">${summary.candidateMatches ? 'Предварительная статистика. ' : ''}Совпадений подтверждено вручную — ${summary.confirmedMatches} · без ручной проверки — ${summary.candidateMatches}. Сумма долей может превышать 100%.</p>
  </section>`;
 }
 function stagesCard(summary) {
@@ -318,17 +318,16 @@ function methodology() {
  const summary = currentSummary();
  const date = new Date(createdAt).toLocaleString('ru-RU', {timeZone: 'Europe/Moscow'});
  const chapters = [
-  ['sources', 'Источники публикаций', `<p>Поиск через <a href="https://europepmc.org/RestfulWebService" target="_blank" rel="noopener noreferrer">Europe PMC REST API</a> охватывает открытые записи PubMed/MEDLINE с доступным полным текстом. Организм и технологию ищем в заголовках и аннотациях. Обзоры исключаем. Если открытый XML недоступен в Europe PMC, пробуем получить ту же статью по PMCID из NCBI PMC.</p>
+  ['sources', 'Источники публикаций', `<p>Поиск через <a href="https://europepmc.org/RestfulWebService" target="_blank" rel="noopener noreferrer">Europe PMC</a> охватывает открытые записи PubMed/MEDLINE с доступным полным текстом. Организм и технологию ищем в заголовках и аннотациях. Обзоры исключаем. Если Europe PMC не отдаёт полный текст, пробуем получить ту же статью в NCBI PMC по её идентификатору PMCID.</p>
    <p>Выдачу ограничивает выбранный размер выборки. Статьи загружаются в порядке релевантности, а диапазон лет относится к первой публикации.</p>`],
-  ['scope', 'Проверка объекта исследования', `<p>Для отбора проверяем заголовок, аннотацию и распознанные описания образцов. Если другой организм указан в заголовке и материалах, а искомый упомянут только как справочный, статья может быть исключена автоматически. Сомнительные и межвидовые работы отправляются на проверку. Решение можно изменить в карточке статьи.</p>`],
-  ['methods', 'Извлечение разделов методов', `<p>Программа разбирает полный текст в формате JATS XML. Она учитывает нумерованные заголовки, Methods, Materials and methods, STAR Methods и близкие варианты, включая вложенные абзацы и таблицы. Результаты, обсуждение и библиография исключаются из извлечения методов.</p>`],
+  ['scope', 'Проверка объекта исследования', `<p>Для отбора проверяем заголовок, аннотацию и распознанные описания образцов. Если другой организм указан в заголовке и материалах, а искомый упомянут только как справочный, статья может быть исключена автоматически. Если программа не может уверенно определить, какие данные относятся к выбранному организму и типу анализа, статья остаётся на проверке. Пока она не включена, частоты считаются без неё. Решение можно изменить в карточке статьи.</p>`],
+  ['methods', 'Извлечение разделов методов', `<p>Программа разбирает полный текст в формате JATS XML, в котором заголовки, абзацы и таблицы размечены отдельно. Она учитывает нумерованные заголовки, Methods, Materials and methods, STAR Methods и близкие варианты, включая вложенные абзацы и таблицы. Результаты, обсуждение и библиография исключаются из извлечения методов.</p>`],
   ['recognition', 'Распознавание инструментов', `<p>Словарь содержит ${TOOLS.length} инструментов и варианты написания. Правила учитывают границы слов, распространённые отрицания и контекст неоднозначных названий.</p>
-   <p>Версия берётся из соседнего или однозначного ближайшего указания. Пунктуация удаляется, несколько версий сохраняются вместе. Bowtie и TopHat с явно указанной версией 2 распознаются как Bowtie2 и TopHat2.</p>`],
-  ['stages', 'Классификация этапов анализа', `<p>Инструменты относятся к девяти этапам по основной функции. Для bulk RNA-seq ориентиром служит <a href="https://nf-co.re/rnaseq/latest/" target="_blank" rel="noopener noreferrer">nf-core/rnaseq</a>; для scRNA-seq — <a href="https://nf-co.re/scrnaseq/latest/" target="_blank" rel="noopener noreferrer">nf-core/scrnaseq</a> с клеточной квантификацией и контролем качества; для DNA — <a href="https://nf-co.re/sarek/latest/" target="_blank" rel="noopener noreferrer">nf-core/sarek</a> для поиска вариантов. Сборка генома и выявление вариантов — отдельные задачи. Список зависит от типа запроса и найденных инструментов. Trinity в bulk RNA-seq относится к количественной оценке и сборке транскриптов. UMI-tools в bulk RNA-seq учитывается как обработка прочтений после выравнивания.</p>
-   <p>Явно обозначенные контексты DNA, RNA, отдельных клеток, Ribo-seq, small RNA, ChIP/ATAC-seq и WGBS разделяются. Упоминания из другого анализа исключаются. Смешанный или неясный контекст требует чтения человеком.</p>`],
-  ['review', 'Проверка результатов', `<p>Откройте цитату и первоисточник, чтобы подтвердить или исключить совпадение. Подтверждение меняет статус кандидата. Исключение инструмента убирает статью из его числителя. Исключение статьи убирает её из числителя и знаменателя.</p>
-`],
-  ['evaluation', 'Оценка алгоритма', `<p>Проверили 18 полнотекстовых публикаций, по шесть на каждое направление. В 62 выбранных абзацах разделов методов предварительно разметили 162 уникальные пары «публикация — инструмент». Из 93 совпадений 84 верны, 9 ложны. Пропущено 78 пар.</p>
+   <p>Программа ищет номер версии рядом с названием инструмента. Если в статье указано несколько версий, они сохраняются отдельно. Bowtie и TopHat с явно указанной версией 2 распознаются как Bowtie2 и TopHat2.</p>`],
+  ['stages', 'Классификация этапов анализа', `<p>Инструменты относятся к девяти этапам по основной функции. Для bulk RNA-seq ориентиром служит <a href="https://nf-co.re/rnaseq/latest/" target="_blank" rel="noopener noreferrer">nf-core/rnaseq</a>; для scRNA-seq — <a href="https://nf-co.re/scrnaseq/latest/" target="_blank" rel="noopener noreferrer">nf-core/scrnaseq</a> с подсчётом экспрессии по отдельным клеткам и контролем качества; для DNA — <a href="https://nf-co.re/sarek/latest/" target="_blank" rel="noopener noreferrer">nf-core/sarek</a> для поиска вариантов. Сборка генома и выявление вариантов — отдельные задачи. Список зависит от типа запроса и найденных инструментов. Trinity в bulk RNA-seq относится к количественной оценке и сборке транскриптов. UMI-tools в bulk RNA-seq учитывается как обработка прочтений после выравнивания.</p>
+   <p>Программа использует заголовки разделов и текст предложений, чтобы различать типы анализа. В статье с несколькими экспериментами инструмент может быть отнесён к соседнему эксперименту. Такие совпадения стоит сверять с цитатой.</p>`],
+  ['review', 'Проверка результатов', `<p>Откройте цитату и первоисточник, чтобы подтвердить или отклонить совпадение. До проверки автоматически найденные совпадения входят в предварительный расчёт. Если отклонить отдельное совпадение, оно перестанет учитываться для этого инструмента. Если исключить статью целиком, её уберут из расчёта всех частот.</p>`],
+  ['evaluation', 'Оценка алгоритма', `<p>Проверили 18 полнотекстовых публикаций, по шесть на каждое направление. В 62 выбранных абзацах разделов методов предварительно разметили 162 уникальные пары «публикация — инструмент». Из 93 найденных пар 84 совпали с разметкой, 9 оказались ложными совпадениями. Пропущено 78 пар.</p>
    <div class="table-scroll method-evaluation"><table aria-label="Показатели контрольной проверки">
     <thead><tr><th scope="col">Направление</th><th scope="col">Точность</th><th scope="col">Полнота</th><th scope="col">F1</th></tr></thead>
     <tbody>
@@ -339,20 +338,20 @@ function methodology() {
     </tbody>
    </table></div>
    <p>Точность показывает долю верных среди найденных пар, полнота — долю найденных среди эталонных. F1 — гармоническое среднее этих показателей.</p>
-   <p>В 72 из 78 пропущенных пар инструмент или ресурс отсутствовал в справочнике. Девять ложных совпадений относятся к соседним экспериментам. Результаты характеризуют выбранные фрагменты, а предварительная разметка требует экспертной сверки.</p>`],
+   <p>В 72 из 78 пропущенных пар инструмент или ресурс отсутствовал в справочнике. В девяти ложных совпадениях программа верно нашла название инструмента, но отнесла его к другому эксперименту. Результаты характеризуют выбранные фрагменты, а предварительная разметка требует экспертной сверки.</p>`],
   ['frequency', 'Расчёт частот', `<p class="method-formula">Частота = уникальные статьи с инструментом ÷ включённые статьи с методами × 100%</p>
-   <p>В знаменатель входят все включённые статьи с распознанными методами, в том числе без совпадений. Повторное упоминание в той же статье не увеличивает числитель. Непроверенные кандидаты входят в расчёт и отмечены отдельно от подтверждённых. Сумма долей может превышать 100%.</p>`],
+   <p>Если FastQC найден в 2 из 10 включённых статей, его частота — 20%. Статьи с распознанными методами входят в расчёт даже при отсутствии совпадений. Повторное упоминание инструмента в одной статье учитывается один раз. В одной статье могут быть разные инструменты, поэтому сумма долей может превышать 100%.</p>`],
   ['limits', 'Ограничения исследования', `<p>Частоты описывают ограниченную выборку открытых публикаций. Оценка качества метода требует отдельной проверки. Если название отсутствует, использование инструмента остаётся неизвестным.</p>
    <p>Охват ограничен словарём. Параметры запуска, приложения к статьям и PDF требуют ручного просмотра. В межвидовых работах принадлежность инструмента конкретному организму также проверяется вручную.</p>`],
   ['dataset', 'Текущая выборка и хранение', `<p>${esc(filters.organism)} · ${esc(ANALYSES[filters.analysis].label)} · ${filters.from}–${filters.to}<br>Сформирована ${esc(date)} (Москва). ${isDemo() ? 'В пример вошли сохранённые статьи с лицензией CC BY 4.0.' : ''}</p>
    <dl class="method-stats">${[
-    ...(isDemo() ? [] : [['Найдено', Number(hitCount).toLocaleString('ru-RU')]]), ['Отобрано записей', articles.length], ['Загружено XML', summary.loaded], ['Распознаны методы', summary.allMethods], ['Прошли отбор', summary.inScope], ['В расчёте', summary.eligible],
-    ['Объект на проверке', summary.outcomes.pending], ['Исключено вручную', summary.outcomes.manualExcluded], ['Исключено автоматически', summary.outcomes.autoExcluded], ['Методы не распознаны среди прошедших отбор', summary.outcomes.missing],
-    ['Ошибки загрузки', summary.errors], ['Подтверждённые совпадения', summary.confirmedMatches], ['Кандидаты', summary.candidateMatches]
+    ...(isDemo() ? [] : [['Найдено', Number(hitCount).toLocaleString('ru-RU')]]), ['Отобрано записей', articles.length], ['Загружены полные тексты', summary.loaded], ['Найдены разделы методов', summary.allMethods], ['Допущены по объекту и типу анализа', summary.inScope], ['В расчёте', summary.eligible],
+    ['Статьи на проверке', summary.outcomes.pending], ['Исключено вручную', summary.outcomes.manualExcluded], ['Исключено автоматически', summary.outcomes.autoExcluded], ['Методы не распознаны среди прошедших отбор', summary.outcomes.missing],
+    ['Ошибки загрузки', summary.errors], ['Подтверждённые совпадения', summary.confirmedMatches], ['Совпадения без ручной проверки', summary.candidateMatches]
    ].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
    ${corpusVersion(engineVersion)!==ENGINE_VERSION?'<p>Выборку обработали по прежним правилам. Чтобы применить текущие правила, запустите поиск снова.</p>':''}
    ${query ? `<details class="method-query"><summary>Запрос к Europe PMC</summary><code>${esc(query)}</code></details>` : ''}
-   <p>Выборка и проверки хранятся в браузере. CSV содержит сохранённые цитаты, контекст и статус включения. JSON сохраняет выборку и решения по статьям и инструментам. Ранние JSON можно импортировать с переносом отметок для Bowtie и TopHat. Для нового извлечения из полного текста нужен повторный поиск. Лицензия доступна в карточке статьи.</p>`]
+   <p>Выборка и проверки хранятся в браузере. CSV содержит сохранённые цитаты, контекст и статус включения. JSON сохраняет выборку и решения по статьям и инструментам. Импорт JSON восстанавливает сохранённую выборку и ручные решения. Для нового извлечения из полного текста нужен повторный поиск. Лицензия доступна в карточке статьи.</p>`]
  ];
  const section = location.hash.split('/')[1];
  return `<div class="methodology">
@@ -422,7 +421,7 @@ function reviewControl(label, action, value, pmcid, name = '') {
  return `<button type="button" data-${action}="${value}" data-pmcid="${pmcid}"${name ? ` data-name="${esc(name)}"` : ''}>${label}</button>`;
 }
 const reviewLabels = {
- candidate: 'Кандидат',
+ candidate: 'Без ручной проверки',
  confirmed: 'Подтверждено вручную',
  excluded: 'Исключено вручную'
 };
@@ -472,7 +471,7 @@ function evidenceCard(article, match) {
   (first?'<blockquote class="quote-preview" lang="en">'+highlight(preview,match.name)+'</blockquote>':'')+
   (first?'<details class="more-evidence"><summary><span class="when-closed">Контекст'+(groups.length>1?' · '+groups.length+' фрагментов':'')+
    '</span><span class="when-open">Свернуть контекст</span></summary>'+groups.map(group=>evidenceQuote(group,match.name)).join('')+'</details>':'')+
-  '<div class="review-actions">'+action('Подтвердить','confirmed')+action('Отклонить','excluded')+action('Вернуть в кандидаты','candidate')+'</div></section>';
+  '<div class="review-actions">'+action('Подтвердить','confirmed')+action('Отклонить','excluded')+action('Сбросить проверку','candidate')+'</div></section>';
 }
 function articleDetails(pmcid, opener) {
  const article = state.corpus.articles.find(item => item.pmcid === pmcid);
@@ -494,7 +493,7 @@ function articleDetails(pmcid, opener) {
   <section class="scope-review" aria-labelledby="scope-review-title">
    <h3 id="scope-review-title">Объект исследования</h3>
    <p>Искомый <strong>${esc(state.corpus.filters.organism)}</strong> · ${esc(ANALYSES[state.corpus.filters.analysis].label)}</p>
-   <p>В заголовке или материалах <strong>${esc(scope.organisms.join(', ')||'не определён')}</strong></p>
+   <p>Распознанные организмы в заголовке и описании образцов — <strong>${esc(scope.organisms.join(', ')||'нет')}</strong></p>
    <p><strong data-scope-status></strong> <span data-scope-impact></span></p>
    ${scope.reasons.length ? '<p>'+esc(scope.reasons.join(' '))+'</p>' : ''}
    <div class="review-actions">${action('Включить статью', 'included')}${action('Исключить статью', 'excluded')}${action('Вернуть на проверку', 'pending')}${action('Автоматическая оценка', 'reset')}</div>
@@ -513,7 +512,7 @@ function articleDetails(pmcid, opener) {
 }
 function toolReviewSummary(name, summary) {
  const tool = summary.tools.find(item => item.name === name);
- return `В расчёте ${tool?.count || 0} из ${summary.eligible} статей (${formatPercent(tool?.percent || 0)}). Подтверждено вручную ${tool?.confirmed || 0}, кандидатов ${(tool?.count || 0) - (tool?.confirmed || 0)}.`;
+ return `В расчёте ${tool?.count || 0} из ${summary.eligible} статей (${formatPercent(tool?.percent || 0)}). Подтверждено вручную — ${tool?.confirmed || 0}, без ручной проверки — ${(tool?.count || 0) - (tool?.confirmed || 0)}.`;
 }
 function toolDetails(name, opener) {
  const tool = TOOLS.find(item => item.name === name);
