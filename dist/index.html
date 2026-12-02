@@ -35,30 +35,41 @@
           </div>
         </div>
       </header>
-      <details class="search-panel" id="search-panel" open>
-        <summary class="panel-top"><span id="search-heading">Параметры поиска</span><span class="source-note">Поиск в Europe PMC</span><span class="chevron" aria-hidden="true"></span></summary>
-        <form id="search-form">
-          <div class="filter-grid">
-            <label class="field">Организм<select id="organism"><option value="Arabidopsis thaliana">Arabidopsis thaliana</option><option value="Hordeum vulgare">Hordeum vulgare · ячмень</option><option value="Triticum aestivum">Triticum aestivum · пшеница</option><option value="Zea mays">Zea mays · кукуруза</option><option value="Oryza sativa">Oryza sativa · рис</option><option value="custom">Другой организм…</option></select></label>
-            <label class="field">Тип исследования<select id="analysis"><option value="bulk">bulk RNA-seq</option><option value="single">scRNA-seq</option><option value="dna">DNA · геномика</option></select></label>
-            <fieldset class="field year-field"><legend>Годы публикации</legend><div class="year-fields"><input id="from" type="number" min="1990" max="2100" value="2020" aria-label="Начальный год" required><span aria-hidden="true">–</span><input id="to" type="number" min="1990" max="2100" value="2025" aria-label="Конечный год" required></div></fieldset>
-            <label class="field">Размер выборки<select id="limit"><option value="10">До 10 статей</option><option value="25" selected>До 25 статей</option><option value="50">До 50 статей</option><option value="100">До 100 статей</option></select></label>
+      <div class="search-tools">
+        <details class="search-panel" id="search-panel" open>
+          <summary class="panel-top"><span id="search-heading">Параметры поиска</span><span class="source-note">Поиск в Europe PMC</span><span class="chevron" aria-hidden="true"></span></summary>
+          <form id="search-form">
+            <div class="filter-grid">
+              <label class="field">Организм<select id="organism"><option value="Arabidopsis thaliana">Arabidopsis thaliana</option><option value="Hordeum vulgare">Hordeum vulgare · ячмень</option><option value="Triticum aestivum">Triticum aestivum · пшеница</option><option value="Zea mays">Zea mays · кукуруза</option><option value="Oryza sativa">Oryza sativa · рис</option><option value="custom">Другой организм…</option></select></label>
+              <label class="field">Тип исследования<select id="analysis"><option value="bulk">bulk RNA-seq</option><option value="single">scRNA-seq</option><option value="dna">DNA · геномика</option></select></label>
+              <fieldset class="field year-field"><legend>Годы публикации</legend><div class="year-fields"><input id="from" type="number" min="1990" max="2100" value="2020" aria-label="Начальный год" required><span aria-hidden="true">–</span><input id="to" type="number" min="1990" max="2100" value="2025" aria-label="Конечный год" required></div></fieldset>
+              <label class="field">Размер выборки<select id="limit"><option value="10">До 10 статей</option><option value="25" selected>До 25 статей</option><option value="50">До 50 статей</option><option value="100">До 100 статей</option></select></label>
+            </div>
+            <div class="search-footer">
+              <div class="extra-fields"><label class="field" id="custom-organism-field" hidden>Латинское название<input id="custom-organism" placeholder="Например, Solanum lycopersicum" maxlength="120"></label><label class="field">Дополнительная тема <input id="keywords" placeholder="Например, drought" maxlength="150" aria-describedby="keyword-note"></label><p class="field-note" id="keyword-note">Необязательно. По названию и аннотации.</p></div>
+              <button type="submit" class="button primary search-button" id="search-btn"><span data-icon="search"></span>Найти и изучить</button>
+            </div>
+          </form>
+        </details>
+        <button class="quick-guide-trigger button secondary" type="button" popovertarget="quick-guide" aria-haspopup="dialog">
+          <span data-icon="help" aria-hidden="true"></span>Как пользоваться
+        </button>
+        <section class="quick-guide" id="quick-guide" popover role="dialog" aria-labelledby="quick-guide-title">
+          <header class="quick-guide-header">
+            <h2 id="quick-guide-title">Как пользоваться</h2>
+            <button type="button" class="icon-button" popovertarget="quick-guide" popovertargetaction="hide" aria-label="Закрыть инструкцию" autofocus><span data-icon="close" aria-hidden="true"></span></button>
+          </header>
+          <div class="quick-guide-topics">
+            <section><h3>Поиск публикаций</h3><p>Выберите организм, тип анализа и годы, затем нажмите «Найти и изучить».</p></section>
+            <section><h3>Частоты инструментов</h3><p>Справа от полосы видны процент и число статей. Например, 2 из 10 — это 20%.</p></section>
+            <section><h3>Проверка по статье</h3><p>Во вкладке «Публикации» нажмите на название статьи, чтобы увидеть цитаты. Фильтр «В расчёте» оставит только статьи, по которым считаются проценты.</p></section>
           </div>
-          <div class="search-footer">
-            <div class="extra-fields"><label class="field" id="custom-organism-field" hidden>Латинское название<input id="custom-organism" placeholder="Например, Solanum lycopersicum" maxlength="120"></label><label class="field">Дополнительная тема <input id="keywords" placeholder="Например, drought" maxlength="150" aria-describedby="keyword-note"></label><p class="field-note" id="keyword-note">Необязательно. По названию и аннотации.</p></div>
-            <button type="submit" class="button primary search-button" id="search-btn"><span data-icon="search"></span>Найти и изучить</button>
-          </div>
-        </form>
-      </details>
+          <div class="quick-guide-actions">
+            <button type="button" class="button primary" id="quick-guide-search">К параметрам поиска</button>
+          </footer>
+        </section>
+      </div>
       <p class="search-draft" id="search-draft" role="status"></p>
-      <details class="quick-start">
-        <summary class="text-button">Как пользоваться <span class="chevron" aria-hidden="true"></span></summary>
-        <ol>
-          <li><strong>Запустите поиск.</strong> Выберите организм, тип исследования и годы, затем нажмите «Найти и изучить».</li>
-          <li><strong>Посмотрите частоты.</strong> В обзоре выборки процент справа от полосы показывает, в какой доле включённых статей найден инструмент.</li>
-          <li><strong>Проверьте источник.</strong> Во вкладке «Публикации» нажмите на название статьи, чтобы увидеть цитаты. Фильтр «Все статьи» показывает всю выборку, а «В расчёте» — только статьи, участвующие в подсчёте процентов.</li>
-        </ol>
-      </details>
       <div id="progress-panel" class="progress-panel" hidden><div class="progress-copy"><strong id="progress-text" role="status">Ищем публикации…</strong><button type="button" class="text-button" id="cancel-btn">Остановить</button></div><progress id="search-progress" aria-label="Обработанные публикации"></progress></div>
       <div id="notice" class="notice" hidden role="status"></div>
       <div id="storage-warning" class="notice" hidden role="alert"></div>
@@ -74,4 +85,3 @@
   <script type="module" src="./app.js"></script>
 </body>
 </html>
-

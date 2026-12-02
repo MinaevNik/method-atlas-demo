@@ -649,6 +649,12 @@ async function loadSeed(){
  installCorpus(parsed.corpus,parsed.reviews,parsed.articleReviews);
  render();
 }
+$('#quick-guide-search').addEventListener('click', () => {
+ $('#quick-guide').hidePopover();
+ $('#search-panel').open = true;
+ const organism = $('#organism');
+ (organism.disabled ? $('#search-panel summary') : organism).focus();
+});
 $('#search-form').addEventListener('submit',runSearch);
 $('#search-form').addEventListener('input', updateSearchDraft);
 $('#search-form').addEventListener('change', updateSearchDraft);
