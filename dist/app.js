@@ -6,12 +6,13 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 const paths={dashboard:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',paper:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6',layers:'m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',book:'M12 7c-3-3-7-3-10-2v15c3-1 7-1 10 2 3-3 7-3 10-2V5c-3-1-7-1-10 2ZM12 7v15',help:'M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4M12 17h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',sliders:'M4 4v7m0 4v5M12 4v3m0 4v9M20 4v11m0 4v1M1 11h6M9 7h6M17 15h6',search:'M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',plus:'M12 5v14M5 12h14',refresh:'M20 7a9 9 0 1 0 1 8M20 2v5h-5',close:'m6 6 12 12M6 18 18 6',check:'m5 12 4 4L19 6',chart:'M4 20V10M12 20V4M20 20v-7',flask:'M9 3h6M10 3v7L4 20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1l-6-10V3M8 15h8',arrow:'M5 12h14m-5-5 5 5-5 5',info:'M12 11v6M12 7h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0'};
 const icon=name=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]||paths.paper}"/></svg>`;
 const hydrateIcons=()=>document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
-const labels = {overview: 'Обзор выборки', articles: 'Публикации', tools: 'Инструменты', methodology: 'Методология'};
+const labels = {overview: 'Обзор выборки', articles: 'Публикации', tools: 'Инструменты', methodology: 'Методология', guide: 'Руководство пользователя'};
 const subtitles = {
  overview: 'Биоинформатические инструменты в открытых публикациях о растениях.',
  articles: 'Поиск по выборке, первоисточники и проверка извлечённых методов.',
  tools: 'Словарь инструментов, этапы анализа и частоты в текущей выборке.',
- methodology: 'Источники, правила извлечения и границы интерпретации результатов.'
+ methodology: 'Источники, правила извлечения и границы интерпретации результатов.',
+ guide: 'Как найти публикации и работать с выборкой.'
 };
 const percentFormatter = new Intl.NumberFormat('ru-RU', {style: 'percent', maximumFractionDigits: 1});
 const collator = new Intl.Collator('ru', {sensitivity: 'base', numeric: true});
@@ -313,6 +314,31 @@ function toolsPage(summary) {
   </div>
  </section>`;
 }
+function userGuide() {
+ return `<div class="guide-grid">
+  <section aria-labelledby="guide-search">
+   <h2 id="guide-search">Поиск публикаций</h2>
+   <p>При первом открытии в «Обзоре выборки» виден готовый пример. Для своего запроса откройте «Параметры поиска», выберите организм, тип анализа, годы и размер выборки. Нажмите <strong>«Найти и изучить»</strong>.</p>
+   <a class="text-button" href="#overview">Открыть обзор выборки</a>
+  </section>
+  <section aria-labelledby="guide-frequencies">
+   <h2 id="guide-frequencies">Чтение графика</h2>
+   <p><strong>20% · 2/10</strong> означает, что инструмент найден в двух из десяти статей, вошедших в расчёт. Нажмите на полосу, чтобы увидеть цитаты. В списке этапов можно выбрать нужный этап анализа.</p>
+   <a class="text-button" href="#methodology/frequency">Как рассчитываются частоты</a>
+  </section>
+  <section aria-labelledby="guide-review">
+   <h2 id="guide-review">Проверка статьи и цитат</h2>
+   <p>Нажмите на название публикации. В карточке можно решить, включать ли статью в расчёт, и отдельно подтвердить или отклонить найденный инструмент.</p>
+   <p>Фильтр <strong>«Все статьи»</strong> показывает всю выборку. <strong>«В расчёте»</strong> показывает статьи, по которым считаются проценты.</p>
+   <a class="text-button" href="#articles" data-show-all-articles>Открыть публикации</a>
+  </section>
+  <section aria-labelledby="guide-export">
+   <h2 id="guide-export">Сохранение выборки</h2>
+   <p>В меню <strong>«Файлы выборки»</strong> скачайте CSV для работы с таблицей или JSON, чтобы сохранить выборку вместе с решениями по статьям и инструментам.</p>
+   <p>Чтобы вернуть сохранённую выборку, выберите <strong>«Открыть сохранённый JSON»</strong> в том же меню.</p>
+  </section>
+ </div>`;
+}
 function methodology() {
  const {filters, articles, createdAt, engineVersion, query, hitCount} = state.corpus;
  const summary = currentSummary();
@@ -385,7 +411,8 @@ function render() {
   overview: () => overview(summary),
   articles: () => stageFilter() + articleTable(false, summary) + trend(),
   tools: () => toolsPage(summary),
-  methodology
+  methodology,
+  guide: userGuide
  };
  const previousYearScroll = $('.trend-scroll')?.scrollLeft;
  $('#page-content').innerHTML = pages[state.page]();
@@ -649,12 +676,6 @@ async function loadSeed(){
  installCorpus(parsed.corpus,parsed.reviews,parsed.articleReviews);
  render();
 }
-$('#quick-guide-search').addEventListener('click', () => {
- $('#quick-guide').hidePopover();
- $('#search-panel').open = true;
- const organism = $('#organism');
- (organism.disabled ? $('#search-panel summary') : organism).focus();
-});
 $('#search-form').addEventListener('submit',runSearch);
 $('#search-form').addEventListener('input', updateSearchDraft);
 $('#search-form').addEventListener('change', updateSearchDraft);
