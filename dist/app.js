@@ -32,8 +32,12 @@ function invalidateSummary(article){
  if(article)scopeCache.delete(article);
  else scopeCache=new WeakMap();
 }
+function resetArticleFilters(filter = 'all') {
+ Object.assign(state, {articleFilter: filter, articleSearch: '', stage: '', tablePage: 1});
+}
 function installCorpus(corpus,reviews={},articleReviews={}){
- Object.assign(state,{corpus,reviews,articleReviews,stage:'',tablePage:1,articleSearch:'',articleFilter:'all'});
+ Object.assign(state,{corpus,reviews,articleReviews});
+ resetArticleFilters();
  invalidateSummary();
  fillForm(corpus.filters);
 }
@@ -101,7 +105,7 @@ function collectionHeader(summary) {
  const scopeNotice = $('#scope-notice');
  const pending=summary.outcomes.pending;
  scopeNotice.hidden=!pending;
- scopeNotice.innerHTML=pending?'<span>На проверке объекта <strong>'+pending+'</strong></span><button class="text-button" data-show-pending>Открыть публикации</button>':'';
+ scopeNotice.innerHTML=pending?'<span>На проверке объекта <strong>'+pending+'</strong></span><button class="text-button" data-show-pending>Показать статьи на проверке</button>':'';
  $('#export-btn').disabled = false;
 }
 function metrics(summary) {
@@ -193,12 +197,15 @@ function articleTable(preview = false, summary = currentSummary()) {
  state.tablePage = Math.min(state.tablePage, pages);
  const start = (state.tablePage - 1) * perPage;
  const rows = articles.slice(start, start + perPage);
+ const total = state.corpus.articles.length;
+ const filtered = Boolean(state.stage || (!preview && (state.articleFilter !== 'all' || state.articleSearch.trim())));
+ const displayCount = preview || filtered ? `Показано ${preview ? rows.length : articles.length} из ${total}` : `${total} в выборке`;
  const scopeOptions = [['all', 'Все статьи'], ['included', 'В расчёте'], ['pending', 'Проверить объект'], ['excluded', 'Исключённые'], ['missing','Методы не распознаны'], ['errors','Ошибки загрузки']];
  const sortOptions = [['relevance', 'По релевантности'], ['year', 'Сначала новые'], ['title', 'По названию'], ['status', 'По статусу']];
  return `<section class="table-card" aria-labelledby="articles-heading">
   <div class="table-head">
-   <div><h2 id="articles-heading">${preview ? 'Публикации в выборке' : 'Результаты выборки'}</h2><p>${articles.length} в списке · ${summary.eligible} в расчёте частот</p></div>
-   ${preview ? '<a href="#articles" class="text-button">Все публикации</a>' : `<div class="article-controls">
+   <div><h2 id="articles-heading">${preview ? 'Публикации в выборке' : 'Результаты выборки'}</h2><p>${displayCount} · ${summary.eligible} в расчёте частот</p></div>
+   ${preview ? '<a href="#articles" class="text-button" data-show-all-articles>Все публикации</a>' : `<div class="article-controls">
     <label class="search-small">${icon('search')}<input id="article-search" type="search" aria-label="Поиск в выборке" placeholder="Название, DOI, PMID, инструмент" value="${esc(state.articleSearch)}"></label>
     <select id="scope-filter" aria-label="Включение статей в статистику">${scopeOptions.map(([value, label]) => `<option value="${value}" ${state.articleFilter === value ? 'selected' : ''}>${label}</option>`).join('')}</select>
     <select id="article-sort" aria-label="Сортировка публикаций">${sortOptions.map(([value, label]) => `<option value="${value}" ${state.articleSort === value ? 'selected' : ''}>${label}</option>`).join('')}</select>
@@ -222,7 +229,9 @@ function articleTable(preview = false, summary = currentSummary()) {
      </tr>`;
     }).join('')}</tbody>
    </table>
-  </div>` : `<div class="empty-state"><h3>${state.corpus.articles.length ? 'Совпадений нет' : 'Статей не найдено'}</h3><p>Измените поисковую строку, статус включения или фильтр этапа. Для новой выборки откройте параметры поиска.</p></div>`}
+  </div>` : `<div class="empty-state"><h3>${total && filtered ? 'По текущим фильтрам статей нет' : 'Статей не найдено'}</h3>
+   ${total && filtered ? '<button class="text-button" data-show-all-articles>Показать все статьи</button>' : '<p>Для нового поиска откройте параметры поиска.</p>'}
+  </div>`}
   <div class="table-bottom">
    <span>${rows.length ? `${start + 1}–${start + rows.length} из ${articles.length}` : '0 публикаций'}</span>
    ${!preview && pages > 1 ? `<div class="pagination" aria-label="Страницы публикаций"><button data-pagination="-1" aria-label="Предыдущая страница" ${state.tablePage === 1 ? 'disabled' : ''}>←</button><span>${state.tablePage} / ${pages}</span><button data-pagination="1" aria-label="Следующая страница" ${state.tablePage === pages ? 'disabled' : ''}>→</button></div>` : ''}
@@ -731,6 +740,9 @@ document.addEventListener('click', event => {
    updateScopeReview(article);
   }
   invalidateSummary(article);
+  if (articleReview && state.articleFilter === 'pending' && currentSummary().outcomes.pending === 0) {
+   resetArticleFilters();
+  }
   const persisted = save();
   const summary = render();
   $('#detail-dialog .review-progress').textContent = modal.type === 'article'
@@ -768,8 +780,17 @@ document.addEventListener('change', event => {
  render();
  document.getElementById(id)?.focus({preventScroll: true});
 });
-document.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||!state.corpus)return;
- if(button.hasAttribute('data-show-pending')){state.articleFilter='pending';state.stage='';state.tablePage=1;location.hash='articles';render();}
+document.addEventListener('click', event => {
+ const control = event.target.closest('[data-show-all-articles], [data-show-pending]');
+ if (!control || !state.corpus || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+ event.preventDefault();
+ resetArticleFilters(control.hasAttribute('data-show-pending') ? 'pending' : 'all');
+ if (location.hash === '#articles') {
+  render();
+  $('#scope-filter')?.focus({preventScroll: true});
+ } else {
+  location.hash = 'articles';
+ }
 });
 $('.skip').addEventListener('click', event => {
  event.preventDefault();
