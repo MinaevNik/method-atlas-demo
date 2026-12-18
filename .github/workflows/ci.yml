@@ -1,0 +1,34 @@
+name: Tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Build and smoke-test the static site
+        run: |
+          docker build -t atlas .
+          docker run -d --name atlas -p 127.0.0.1:8080:8080 atlas
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8080/ | grep 'Method Atlas'
+          curl -fsS http://127.0.0.1:8080/data/seed.json | cmp - dist/data/seed.json
+      - name: Capture the bundled example in Chrome
+        run: |
+          mkdir -p screenshots
+          for view in overview tools articles; do
+            google-chrome --headless --disable-gpu --hide-scrollbars --window-size=1440,960 \
+              --user-data-dir="$RUNNER_TEMP/atlas-$view" --virtual-time-budget=5000 \
+              --screenshot="$PWD/screenshots/$view.png" "http://127.0.0.1:8080/#$view"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: interface
+          path: screenshots/*.png
+          if-no-files-found: error
+          retention-days: 7
