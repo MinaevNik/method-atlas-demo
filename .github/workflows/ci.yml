@@ -7,8 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
       - run: npm test
@@ -16,7 +16,8 @@ jobs:
         run: |
           docker build -t atlas .
           docker run -d --name atlas -p 127.0.0.1:8080:8080 atlas
-          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8080/ | grep 'Method Atlas'
+          curl -fsS --retry 8 --retry-delay 1 --retry-all-errors -o /tmp/index.html http://127.0.0.1:8080/
+          cmp /tmp/index.html dist/index.html
           curl -fsS http://127.0.0.1:8080/data/seed.json | cmp - dist/data/seed.json
       - name: Capture the bundled example in Chrome
         run: |
@@ -26,7 +27,7 @@ jobs:
               --user-data-dir="$RUNNER_TEMP/atlas-$view" --virtual-time-budget=5000 \
               --screenshot="$PWD/screenshots/$view.png" "http://127.0.0.1:8080/#$view"
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: interface
           path: screenshots/*.png
