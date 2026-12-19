@@ -21,12 +21,8 @@ jobs:
           curl -fsS http://127.0.0.1:8080/data/seed.json | cmp - dist/data/seed.json
       - name: Capture the bundled example in Chrome
         run: |
-          mkdir -p screenshots
-          for view in overview tools articles; do
-            google-chrome --headless --disable-gpu --hide-scrollbars --window-size=1440,960 \
-              --user-data-dir="$RUNNER_TEMP/atlas-$view" --virtual-time-budget=5000 \
-              --screenshot="$PWD/screenshots/$view.png" "http://127.0.0.1:8080/#$view"
-          done
+          npm install --prefix "$RUNNER_TEMP/atlas" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          NODE_PATH="$RUNNER_TEMP/atlas/node_modules" node scripts/screenshots.cjs
       - uses: actions/upload-artifact@v6
         with:
           name: interface
