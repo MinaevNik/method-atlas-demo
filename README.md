@@ -1,8 +1,8 @@
 # Method Atlas
 
-[![Tests](https://github.com/MinaevNik/method-atlas-demo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MinaevNik/method-atlas-demo/actions/workflows/ci.yml) [![Version](https://img.shields.io/github/package-json/v/MinaevNik/method-atlas-demo?color=15786d&label=version)](https://github.com/MinaevNik/method-atlas-demo/releases)
+[![Tests](https://github.com/MinaevNik/method-atlas-web/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MinaevNik/method-atlas-web/actions/workflows/ci.yml) [![Version](https://img.shields.io/github/package-json/v/MinaevNik/method-atlas-web?color=15786d&label=version)](https://github.com/MinaevNik/method-atlas-web/releases)
 
-**[Открыть приложение](https://minaevnik.github.io/method-atlas-demo/)** · [Руководство](https://minaevnik.github.io/method-atlas-demo/#guide) · [English](README.en.md)
+**[Открыть приложение](https://minaevnik.github.io/method-atlas-web/)** · [Руководство](https://minaevnik.github.io/method-atlas-web/#guide) · [English](README.en.md)
 
 Какие программы авторы использовали для выравнивания прочтений и где это сказано в статье? Method Atlas находит упоминания программ в разделах методов, группирует их по этапам анализа и показывает цитаты из первоисточников.
 

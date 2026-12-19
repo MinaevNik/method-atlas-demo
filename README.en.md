@@ -1,8 +1,8 @@
 # Method Atlas
 
-[![Tests](https://github.com/MinaevNik/method-atlas-demo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MinaevNik/method-atlas-demo/actions/workflows/ci.yml) [![Version](https://img.shields.io/github/package-json/v/MinaevNik/method-atlas-demo?color=15786d&label=version)](https://github.com/MinaevNik/method-atlas-demo/releases)
+[![Tests](https://github.com/MinaevNik/method-atlas-web/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MinaevNik/method-atlas-web/actions/workflows/ci.yml) [![Version](https://img.shields.io/github/package-json/v/MinaevNik/method-atlas-web?color=15786d&label=version)](https://github.com/MinaevNik/method-atlas-web/releases)
 
-**[Open app](https://minaevnik.github.io/method-atlas-demo/)** · [User guide](https://minaevnik.github.io/method-atlas-demo/#guide) · [Русский](README.md)
+**[Open app](https://minaevnik.github.io/method-atlas-web/)** · [User guide](https://minaevnik.github.io/method-atlas-web/#guide) · [Русский](README.md)
 
 Which tools did the authors use to align reads, and where do they say so? Method Atlas searches the methods sections of open plant genomics papers, groups software by analysis stage and links each match to a source passage.
 
